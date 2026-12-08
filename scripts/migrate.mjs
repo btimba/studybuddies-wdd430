@@ -1,6 +1,8 @@
 import { readdir, readFile } from "node:fs/promises";
 import { Client } from "pg";
-import { loadEnvConfig } from "@next/env";
+import nextEnv from "@next/env";
+
+const { loadEnvConfig } = nextEnv;
 
 loadEnvConfig(process.cwd());
 

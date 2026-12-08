@@ -1,6 +1,6 @@
-export const dynamic = 'force-dynamic';
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
+import { unstable_rethrow } from "next/navigation";
 
 import sql from "@/lib/db";
 import {
@@ -76,7 +76,9 @@ export async function GET() {
     };
 
     return NextResponse.json(dashboard);
-  } catch (error) {
+      } catch (error) {
+    unstable_rethrow(error);
+
     console.error("Dashboard API error:", error);
 
     return NextResponse.json(
@@ -85,4 +87,3 @@ export async function GET() {
     );
   }
 }
-
